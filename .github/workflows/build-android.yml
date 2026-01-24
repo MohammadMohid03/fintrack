@@ -1,0 +1,49 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 🏗 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🏗 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: 'npm'
+
+      - name: 🏗 Setup Expo and EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: 📦 Install dependencies
+        run: npm ci
+
+      - name: 🚀 Build Android APK
+        run: |
+          eas build --platform android --profile preview --non-interactive --no-wait
+          
+      - name: 📱 Build Status
+        run: |
+          echo "✅ Build submitted successfully!"
+          echo ""
+          echo "� Your APK is being built on Expo servers"
+          echo "⏳ This usually takes 10-20 minutes"
+          echo ""
+          echo "📥 To download your APK:"
+          echo "1. Go to: https://expo.dev/accounts/mohid_asmat/projects/FinTrack/builds"
+          echo "2. Click on the latest build"
+          echo "3. Wait for it to complete"
+          echo "4. Download the APK file"
+          echo ""
+          echo "🎉 You can close this workflow now - the build continues on Expo servers!"

@@ -1,0 +1,3 @@
+name = "fintrack-push-worker"
+main = "src/worker.js"
+compatibility_date = "2025-10-11"

@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "fintrack-functions": "file:.."
+  }
+}
